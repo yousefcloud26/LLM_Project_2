@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Kenwwell GPT</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            font-family:Arial;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:80%;
+            max-width:900px;
+            margin:auto;
+            margin-top:30px;
+        }
+
+        .title{
+            color:white;
+            text-align:center;
+            font-size:35px;
+            margin-bottom:20px;
+        }
+
+        .chat-box{
+            background:#111827;
+            padding:20px;
+            border-radius:10px;
+            min-height:400px;
+        }
+
+        .user{
+            background:#2563eb;
+            color:white;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:15px;
+        }
+
+        .bot{
+            background:#374151;
+            color:white;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:15px;
+        }
+
+        .bot h1,
+        .bot h2,
+        .bot h3{
+            color:#60a5fa;
+        }
+
+        .bot ul{
+            padding-left:20px;
+        }
+
+        .input-box{
+            margin-top:20px;
+            display:flex;
+        }
+
+        .input-box input{
+            flex:1;
+            padding:15px;
+            font-size:16px;
+            border:none;
+            border-radius:10px;
+        }
+
+        .input-box button{
+            padding:15px;
+            margin-left:10px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="title">
+            Kewnewell GPT
+        </div>
+
+        <div class="chat-box">
+
+            {% if user_input %}
+                <div class="user">
+                    {{ user_input }}
+                </div>
+            {% endif %}
+
+            {% if output %}
+                <div class="bot">
+                    {{ output | safe }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <form method="POST">
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    name="question"
+                    placeholder="Ask anything..."
+                    required
+                >
+
+                <button type="submit">
+                    Send
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
